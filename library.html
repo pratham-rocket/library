@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Library Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f9fc;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .menu, .list, form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .menu a, button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 16px;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+            text-align: center;
+        }
+        .menu a:hover, button:hover {
+            background-color: #0056b3;
+        }
+        label {
+            font-weight: bold;
+            color: #555;
+            text-align: left;
+        }
+        input[type="text"], input[type="email"] {
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        ul.list {
+            list-style-type: none;
+            padding: 0;
+            text-align: left;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        ul.list li {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        ul.list li:last-child {
+            border-bottom: none;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Menu -->
+        <div id="mainMenu">
+            <h1>Library Management System</h1>
+            <div class="menu">
+                <a href="#" id="menuAddBook">Add Book</a>
+                <a href="#" id="menuAddStudent">Add Student</a>
+                <a href="#" id="menuViewBooks">View Books</a>
+                <a href="#" id="menuViewStudents">View Students</a>
+            </div>
+        </div>
+
+        <!-- Add Book Form -->
+        <div id="addBookSection" class="hidden">
+            <h2>Add New Book</h2>
+            <form id="addBookForm">
+                <label for="bookTitle">Book Title:</label>
+                <input type="text" id="bookTitle" name="bookTitle" required />
+
+                <label for="bookAuthor">Author:</label>
+                <input type="text" id="bookAuthor" name="bookAuthor" required />
+
+                <label for="bookPublisher">Publisher:</label>
+                <input type="text" id="bookPublisher" name="bookPublisher" />
+
+                <button type="submit">Add Book</button>
+            </form>
+            <span class="back-link" id="backFromAddBook">Back to Menu</span>
+        </div>
+
+        <!-- Add Student Form -->
+        <div id="addStudentSection" class="hidden">
+            <h2>Add New Student</h2>
+            <form id="addStudentForm">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" name="studentName" required />
+                
+                <label for="studentEmail">Email:</label>
+                <input type="email" id="studentEmail" name="studentEmail" required />
+                
+                <label for="studentDept">Department:</label>
+                <input type="text" id="studentDept" name="studentDept" />
+                
+                <button type="submit">Add Student</button>
+            </form>
+            <span class="back-link" id="backFromAddStudent">Back to Menu</span>
+        </div>
+
+        <!-- View Books -->
+        <div id="viewBooksSection" class="hidden">
+            <h2>Books List</h2>
+            <ul class="list" id="booksList">
+                <!-- Books will appear here -->
+            </ul>
+            <span class="back-link" id="backFromViewBooks">Back to Menu</span>
+        </div>
+
+        <!-- View Students -->
+        <div id="viewStudentsSection" class="hidden">
+            <h2>Students List</h2>
+            <ul class="list" id="studentsList">
+                <!-- Students will appear here -->
+            </ul>
+            <span class="back-link" id="backFromViewStudents">Back to Menu</span>
+        </div>
+    </div>
+
+    <script>
+        // Data arrays to store books and students
+        let books = [];
+        let students = [];
+
+        // Utility function to switch views
+        function showSection(sectionId) {
+            const allSections = [
+                'mainMenu', 
+                'addBookSection', 
+                'addStudentSection', 
+                'viewBooksSection', 
+                'viewStudentsSection'
+            ];
+            allSections.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+        }
+
+        // Menu link event handlers
+        document.getElementById('menuAddBook').addEventListener('click', e => {
+            e.preventDefault();
+            showSection('addBookSection');
+        });
+
+        document.getElementById('menuAddStudent').addEventListener('click', e => {
+            e.preventDefault();
+            showSection('addStudentSection');
+        });
+
+        document.getElementById('menuViewBooks').addEventListener('click', e => {
+            e.preventDefault();
+            displayBooks();
+            showSection('viewBooksSection');
+        });
+
+        document.getElementById('menuViewStudents').addEventListener('click', e => {
+            e.preventDefault();
+            displayStudents();
+            showSection('viewStudentsSection');
+        });
+
+        // Back links event handlers
+        document.getElementById('backFromAddBook').addEventListener('click', () => {
+            showSection('mainMenu');
+        });
+        document.getElementById('backFromAddStudent').addEventListener('click', () => {
+            showSection('mainMenu');
+        });
+        document.getElementById('backFromViewBooks').addEventListener('click', () => {
+            showSection('mainMenu');
+        });
+        document.getElementById('backFromViewStudents').addEventListener('click', () => {
+            showSection('mainMenu');
+        });
+
+        // Add book form submit handler
+        document.getElementById('addBookForm').addEventListener('submit', event => {
+            event.preventDefault();
+            let title = document.getElementById('bookTitle').value.trim();
+            let author = document.getElementById('bookAuthor').value.trim();
+            let publisher = document.getElementById('bookPublisher').value.trim();
+
+            if(title && author) {
+                books.push({ title, author, publisher: publisher || "Unknown" });
+                alert('Book added successfully!');
+                event.target.reset();
+                showSection('mainMenu');
+            } else {
+                alert('Please fill in required fields.');
+            }
+        });
+
+        // Add student form submit handler
+        document.getElementById('addStudentForm').addEventListener('submit', event => {
+            event.preventDefault();
+            let name = document.getElementById('studentName').value.trim();
+            let email = document.getElementById('studentEmail').value.trim();
+            let dept = document.getElementById('studentDept').value.trim();
+
+            if(name && email) {
+                students.push({ name, email, dept: dept || "Unknown" });
+                alert('Student added successfully!');
+                event.target.reset();
+                showSection('mainMenu');
+            } else {
+                alert('Please fill in required fields.');
+            }
+        });
+
+        // Display books in list
+        function displayBooks() {
+            const booksList = document.getElementById('booksList');
+            booksList.innerHTML = '';
+            if(books.length === 0) {
+                booksList.innerHTML = '<li>No books available.</li>';
+                return;
+            }
+            books.forEach((book, index) => {
+                let li = document.createElement('li');
+                li.textContent = (index + 1) + '. ' + book.title + ' - ' + book.author + (book.publisher ? ' (' + book.publisher + ')' : '');
+                booksList.appendChild(li);
+            });
+        }
+
+        // Display students in list
+        function displayStudents() {
+            const studentsList = document.getElementById('studentsList');
+            studentsList.innerHTML = '';
+            if(students.length === 0) {
+                studentsList.innerHTML = '<li>No students registered.</li>';
+                return;
+            }
+            students.forEach((student, index) => {
+                let li = document.createElement('li');
+                li.textContent = (index + 1) + '. ' + student.name + ' (' + student.email + ') - ' + student.dept;
+                studentsList.appendChild(li);
+            });
+        }
+
+        // Initial section is main menu
+        showSection('mainMenu');
+    </script>
+</body>
+</html>
